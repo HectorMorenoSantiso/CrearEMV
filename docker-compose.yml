@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  app:
+    image: tomcat:9.0-jdk17
+    container_name: app
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./webapps:/usr/local/tomcat/webapps
+    networks:
+      - dev-network
+
+  db:
+    image: postgres:15
+    container_name: db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: emvdb
+      POSTGRES_USER: emvuser
+      POSTGRES_PASSWORD: emvpass
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - dev-network
+
+volumes:
+  postgres-data:
+
+networks:
+  dev-network:
+    driver: bridge
